@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendeteksi Simbol Tangan Pro</title>
+    <!-- Memuat library TensorFlow.js dan Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-wrapper">
+        <header>
+            <h1>AI Pindai Tangan ✨</h1>
+        </header>
+
+        <!-- Tombol Mulai & Loader -->
+        <div id="setup-area">
+            <div class="hero-emojis">
+                <div class="emoji-float ef-1">✌️</div>
+                <div class="emoji-float ef-2">🤖</div>
+                <div class="emoji-float ef-3">🤟</div>
+            </div>
+            <h2>Mulai Petualangan AI</h2>
+            <p>Sistem Kecerdasan Buatan siap membaca bahasa isyarat tanganmu secara <i>real-time</i>. Izinkan akses
+                kamera untuk memulai keajaiban!</p>
+
+            <div class="loader" id="loader"></div>
+            <button id="start-btn" onclick="init()">🚀 Aktifkan Kamera</button>
+        </div>
+
+        <!-- Area Deteksi Utama (Adaptif 1 / 2 Kolom) -->
+        <div id="game-elements">
+            <div class="main-content">
+
+                <!-- KOLOM KIRI: Kamera -->
+                <div class="left-panel">
+                    <div class="camera-container">
+                        <div id="webcam-container"></div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN: Hasil -->
+                <div class="right-panel" id="result-panel">
+                    <p id="detect-title">Petunjuk</p>
+
+                    <!-- Ini yang tampil saat awal mulai -->
+                    <div id="instruction-box">
+                        👋 <b>Cara Penggunaan:</b><br><br>
+                        1. Arahkan tangan ke kamera.<br>
+                        2. Bentuk jari menjadi simbol huruf.<br>
+                        3. <b>Tahan sejenak</b> (jangan bergerak) agar sistem membaca dan bersuara.
+                    </div>
+
+                    <!-- Ini disembunyikan sampai AI mendeteksi huruf pertama kali -->
+                    <span id="current-guess">?</span>
+                    <span id="prob-display">Menunggu gerakan...</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

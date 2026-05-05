@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap');
+
+/* =========================================
+   1. ROOT VARIABEL & RESET 
+   ========================================= */
+:root {
+    --primary: #4776E6;
+    --secondary: #8E54E9;
+    --accent: #FF416C;
+    --accent2: #FF4B2B;
+    --dark: #1e272e;
+    --light: #f1f2f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. BASE STYLING (MOBILE FIRST DESIGN)
+   ========================================= */
+body {
+    background: linear-gradient(-45deg, #74ebd5, #9face6, #ff9a9e, #fecfef);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--dark);
+    padding: clamp(10px, 3vw, 20px);
+    overflow-x: hidden; /* Mencegah horizontal scroll */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Container Utama - Menyesuaikan max-width untuk layar IFP besar */
+.game-wrapper {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: clamp(20px, 4vw, 35px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 1200px; /* Batas wajar untuk layar IFP / Desktop */
+    margin: auto;
+    padding: clamp(20px, 5vw, 50px);
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+header h1 {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: clamp(15px, 4vw, 30px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+/* Layout Utama - Mode HP (Column/Menumpuk) */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(15px, 4vw, 30px);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* KOLOM KIRI: Kamera */
+.left-panel {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1 / 1;
+    border-radius: clamp(15px, 4vw, 24px);
+    overflow: hidden;
+    background: #dcdde1;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: clamp(3px, 1vw, 6px) solid white;
+}
+
+#webcam-container {
+    width: 100%;
+    height: 100%;
+}
+
+#webcam-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: calc(clamp(15px, 4vw, 24px) - clamp(3px, 1vw, 6px)); /* Menyesuaikan lengkungan */
+}
+
+/* KOLOM KANAN: Hasil Deteksi */
+.right-panel {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    border-radius: clamp(15px, 4vw, 24px);
+    padding: clamp(20px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-shadow: 0 15px 30px rgba(255, 75, 43, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.right-panel.active {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(255, 75, 43, 0.5);
+}
+
+#detect-title {
+    font-size: clamp(16px, 3vw, 24px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#instruction-box {
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.6;
+    text-align: left;
+    background: rgba(0,0,0,0.15);
+    padding: clamp(15px, 3vw, 25px);
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+
+#current-guess {
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 4px 8px 15px rgba(0,0,0,0.2);
+    margin: 10px 0 20px 0;
+    display: none;
+}
+
+#prob-display {
+    font-size: clamp(14px, 2.5vw, 18px);
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    font-weight: 600;
+    display: none;
+}
+
+/* --- DASHBOARD AWAL --- */
+#setup-area {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 0 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUpFade 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-emojis {
+    position: relative;
+    height: clamp(60px, 15vw, 100px);
+    width: 100%;
+    margin-bottom: clamp(20px, 4vw, 30px);
+}
+
+.emoji-float {
+    position: absolute;
+    font-size: clamp(35px, 8vw, 60px);
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+}
+
+.ef-1 { left: 15%; top: 10%; animation: float1 4s ease-in-out infinite; }
+.ef-2 { left: 50%; transform: translateX(-50%); top: 0; font-size: clamp(50px, 12vw, 85px); animation: float2 3.5s ease-in-out infinite; z-index: 2; }
+.ef-3 { right: 15%; top: 10%; animation: float3 4.5s ease-in-out infinite; }
+
+@keyframes float1 { 0%, 100% { transform: translateY(0) rotate(-15deg); } 50% { transform: translateY(-20px) rotate(-15deg); } }
+@keyframes float2 { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-25px); } }
+@keyframes float3 { 0%, 100% { transform: translateY(0) rotate(15deg); } 50% { transform: translateY(-20px) rotate(15deg); } }
+
+#setup-area h2 {
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+#setup-area p {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: #636e72;
+    margin-bottom: clamp(20px, 5vw, 35px);
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tombol Support Mobile - Area sentuh minimal 44px */
+button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    padding: clamp(14px, 3vw, 18px) clamp(20px, 5vw, 50px);
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(71, 118, 230, 0.3);
+    animation: pulse-shadow 2s infinite;
+    min-height: 50px; /* Syarat WCAG UI/UX */
+    width: 100%;
+    max-width: 350px;
+}
+
+@keyframes pulse-shadow {
+    0% { box-shadow: 0 0 0 0 rgba(71, 118, 230, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(71, 118, 230, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(71, 118, 230, 0); }
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    animation: none;
+    box-shadow: 0 15px 25px rgba(71, 118, 230, 0.5);
+}
+
+button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    animation: none;
+}
+
+#game-elements {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loader {
+    display: none;
+    border: 4px solid rgba(0,0,0,0.05);
+    border-top: 4px solid var(--secondary);
+    border-radius: 50%;
+    width: clamp(35px, 8vw, 50px);
+    height: clamp(35px, 8vw, 50px);
+    animation: spin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    margin: 0 auto 20px auto;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* =========================================
+   3. MEDIA QUERIES (BREAKPOINTS)
+   ========================================= */
+
+/* HP Kecil (misal: iPhone SE, Android lama) */
+@media (max-width: 480px) {
+    body { padding: 10px; }
+    .game-wrapper { padding: 20px 15px; border-radius: 20px; }
+    .right-panel { padding: 20px 15px; }
+    #instruction-box { padding: 15px; font-size: 13px; }
+}
+
+/* HP Besar & Tablet Kecil Portrait */
+@media (min-width: 481px) and (max-width: 768px) {
+    .camera-container { width: 90%; }
+}
+
+/* Tablet Landscape & Laptop Kecil */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-content {
+        flex-direction: row; /* Berubah menjadi berdampingan */
+        align-items: stretch;
+    }
+    .left-panel, .right-panel {
+        flex: 1; /* Dibagi 50% : 50% */
+        width: 50%;
+    }
+    .left-panel { justify-content: flex-end; }
+}
+
+/* Laptop, Desktop & IFP Layar Besar */
+@media (min-width: 1025px) {
+    .main-content {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 40px;
+    }
+    .left-panel {
+        flex: 1;
+        justify-content: flex-end;
+    }
+    .right-panel {
+        flex: 1;
+    }
+}
